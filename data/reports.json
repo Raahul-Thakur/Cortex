@@ -1,0 +1,183 @@
+{
+  "reports": [
+    {
+      "id": "mqp5lqy6wpot1x",
+      "title": "Mira Sol — Spotify (12 wk)",
+      "dataType": "streaming",
+      "context": "Independent alternative-R&B artist building momentum around the new single 'Tidelines'. Catalog listening is rising as lead-single streams cool. Planning a debut EP and deciding whether to prioritize playlist reach, fan conversion, or a second single.",
+      "createdAt": "2026-06-22T11:50:18.030Z",
+      "inputPreview": "week,monthly_listeners,tidelines_streams,catalog_streams,saves,skips_pct,playlist_share_pct,profile_visits\n1,9400,18200,7600,1320,34,48,2100\n2,12800,25400,8300,1810,32,52,2860\n3,17600,36100,9400,2480,30,57,3710\n4,23100,49200,11200,3260,29,61,4580\n5,28700,60800,13900,4050,28,64,5360\n6,33400,70100,17100,4720,27,66,6040\n7,36900,75900,20500,5180,27,67,6490\n8,39100,78100,23800,5490,28,66,6720\n9,40300,77500,27100,5660,29,64,6810\n10,40900,74800,30100,5740,30,61,6770\n11,41200,71100,32600,5790,31,58,6690\n12,41600,68200,34800,5860,31,55,6630",
+      "model": "mock",
+      "result": {
+        "summary": "Streaming behavior shows an accelerating monthly-listener movement anchored on one lead track, with a clear divide between savers who repeat and skippers who never return to the catalog. Read against your note — \"Independent alternative-R&B artist building momentum around the new single 'Tidelines'. Catalog listening is rising as l\" — the priority below is sequenced accordingly.",
+        "observations": [
+          {
+            "text": "A single lead track sources most listens; deep cuts barely surface.",
+            "evidence": "Lead-track weight near peak 1.24160068200348e+22M; deep cuts trail."
+          },
+          {
+            "text": "Savers repeat and explore; skippers bounce after one track.",
+            "evidence": "Repeat behavior splits sharply by audience tier."
+          },
+          {
+            "text": "Discovery is playlist-sourced, making listeners portfolio-fragile.",
+            "evidence": "Listens concentrate on algorithmic surfaces, not profile."
+          }
+        ],
+        "patterns": [
+          {
+            "name": "Hit Gravity",
+            "description": "One track absorbs attention that never redistributes to the catalog.",
+            "signal": "Lead-track share dominates."
+          },
+          {
+            "name": "Skip Wall",
+            "description": "A large cohort never gets past the first track.",
+            "signal": "Skip-tier shows no repeat behavior."
+          }
+        ],
+        "segments": [
+          {
+            "name": "Savers",
+            "share": 30,
+            "description": "Save, repeat, and dig into the catalog. The durable base.",
+            "traits": [
+              "high save",
+              "multi-track",
+              "profile visits"
+            ]
+          },
+          {
+            "name": "Skippers",
+            "share": 50,
+            "description": "Hear the lead track on a playlist and move on.",
+            "traits": [
+              "single-track",
+              "playlist-only",
+              "no save"
+            ]
+          },
+          {
+            "name": "Explorers",
+            "share": 20,
+            "description": "Sample widely; convertible to savers with a reason.",
+            "traits": [
+              "multi-track",
+              "low repeat (yet)"
+            ]
+          }
+        ],
+        "recommendations": [
+          {
+            "action": "Sequence a 'if you liked the lead track' catalog flow in the artist profile.",
+            "rationale": "Redistribute hit gravity into catalog depth.",
+            "priority": "high",
+            "effort": "low"
+          },
+          {
+            "action": "Target explorers with a follow + save prompt to tip them into the savers tier.",
+            "rationale": "Explorers are the cheapest savers to manufacture.",
+            "priority": "high",
+            "effort": "medium"
+          },
+          {
+            "action": "Reduce reliance on a single playlist by seeding 2–3 alternative discovery surfaces.",
+            "rationale": "De-risk portfolio fragility.",
+            "priority": "medium",
+            "effort": "medium"
+          }
+        ],
+        "nextExperiment": {
+          "hypothesis": "A profile catalog-flow lifts tracks-per-listener among lead-track arrivals by ≥0.5.",
+          "method": "Compare tracks-per-session before/after enabling the flow for new arrivals.",
+          "metric": "Tracks per listener per session."
+        },
+        "confidence": {
+          "score": 62,
+          "rationale": "Enough signal for a directional read; more rows would sharpen segment sizing.",
+          "factors": {
+            "dataVolume": 54,
+            "recency": 80,
+            "coverage": 59
+          }
+        },
+        "entities": [
+          {
+            "id": "artist",
+            "kind": "Artist",
+            "label": "Artist",
+            "weight": 88
+          },
+          {
+            "id": "hit",
+            "kind": "Content",
+            "label": "Lead Track",
+            "weight": 44
+          },
+          {
+            "id": "deep",
+            "kind": "Content",
+            "label": "Deep Cuts",
+            "weight": 42
+          },
+          {
+            "id": "savers",
+            "kind": "Audience",
+            "label": "Savers",
+            "weight": 66
+          },
+          {
+            "id": "skippers",
+            "kind": "Audience",
+            "label": "Skippers",
+            "weight": 50
+          },
+          {
+            "id": "repeat",
+            "kind": "Behavior",
+            "label": "Repeat Listens",
+            "weight": 60
+          },
+          {
+            "id": "msl",
+            "kind": "Outcome",
+            "label": "Monthly Listeners",
+            "weight": 100
+          }
+        ],
+        "relationships": [
+          {
+            "source": "hit",
+            "target": "savers",
+            "kind": "engages",
+            "weight": 76
+          },
+          {
+            "source": "hit",
+            "target": "skippers",
+            "kind": "drops off",
+            "weight": 48
+          },
+          {
+            "source": "deep",
+            "target": "savers",
+            "kind": "engages",
+            "weight": 44
+          },
+          {
+            "source": "savers",
+            "target": "repeat",
+            "kind": "repeats",
+            "weight": 70
+          },
+          {
+            "source": "repeat",
+            "target": "msl",
+            "kind": "converts",
+            "weight": 66
+          }
+        ]
+      }
+    }
+  ]
+}
